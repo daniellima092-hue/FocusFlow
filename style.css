@@ -1,0 +1,522 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --background:#f4f6fb;
+    --surface:#ffffff;
+    --surface-light:#f8fafc;
+
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+
+    --danger:#dc2626;
+
+    --text:#1f2937;
+    --text-light:#6b7280;
+
+    --border:#dbe3ed;
+
+    --shadow:0 12px 30px rgba(0,0,0,.08);
+
+    font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+
+    background:var(--background);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    padding:40px 20px;
+
+    transition:.3s;
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app{
+
+    width:100%;
+    max-width:760px;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:24px;
+
+}
+
+.header-actions{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.subtitle{
+
+    color:var(--text-light);
+
+    text-transform:uppercase;
+
+    font-size:.85rem;
+
+    letter-spacing:.08em;
+
+    margin-bottom:6px;
+
+}
+
+.header h1{
+
+    font-size:2.4rem;
+
+}
+
+/* ===========================
+   CARDS
+=========================== */
+
+.card{
+
+    background:var(--surface);
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow);
+
+    padding:24px;
+
+    margin-bottom:18px;
+
+    transition:.3s;
+
+}
+
+.card h3{
+
+    margin-bottom:18px;
+
+}
+
+/* ===========================
+   TIMER
+=========================== */
+
+.timer-card{
+
+    text-align:center;
+
+}
+
+.mode{
+
+    color:var(--text-light);
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+#timerDisplay{
+
+    font-size:5rem;
+
+    font-weight:800;
+
+    letter-spacing:-4px;
+
+    margin-bottom:24px;
+
+    font-variant-numeric:tabular-nums;
+
+}
+
+/* ===========================
+   AÇÕES
+=========================== */
+
+.actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+}
+
+/* ===========================
+   BOTÕES
+=========================== */
+
+button{
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:12px 18px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.2s;
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.primary{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+.primary:hover{
+
+    background:var(--primary-hover);
+
+}
+
+.icon-button{
+
+    width:46px;
+
+    height:46px;
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+    font-size:20px;
+
+}
+
+/* ===========================
+   ESTATÍSTICAS
+=========================== */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:16px;
+
+}
+
+.stat{
+
+    background:var(--surface-light);
+
+    border-radius:12px;
+
+    padding:20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.stat span{
+
+    display:block;
+
+    color:var(--text-light);
+
+    margin-bottom:8px;
+
+}
+
+.stat strong{
+
+    font-size:2rem;
+
+}
+
+/* ===========================
+   FORMULÁRIO
+=========================== */
+
+#taskForm{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+}
+
+#taskInput{
+
+    flex:1;
+
+    padding:12px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    outline:none;
+
+    background:var(--surface);
+
+    color:var(--text);
+
+}
+
+#taskInput:focus{
+
+    border-color:var(--primary);
+
+}
+
+/* ===========================
+   LISTA
+=========================== */
+
+#taskList{
+
+    list-style:none;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.task{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:var(--surface-light);
+
+    border-radius:10px;
+
+    padding:14px 16px;
+
+    transition:.3s;
+
+}
+
+.task-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.task.completed span{
+
+    text-decoration:line-through;
+
+    color:var(--text-light);
+
+}
+
+.delete-button{
+
+    background:transparent;
+
+    color:var(--danger);
+
+    font-size:18px;
+
+    padding:4px 8px;
+
+}
+
+/* ===========================
+   DIALOG
+=========================== */
+
+dialog{
+
+    width:min(420px,90%);
+
+    border:none;
+
+    border-radius:18px;
+
+    padding:0;
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+
+}
+
+dialog::backdrop{
+
+    background:rgba(0,0,0,.45);
+
+}
+
+dialog form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    padding:24px;
+
+}
+
+dialog label{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    font-weight:600;
+
+}
+
+dialog input{
+
+    padding:10px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    background:var(--surface);
+
+    color:var(--text);
+
+}
+
+.dialog-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:10px;
+
+}
+
+/* ===========================
+   RESPONSIVO
+=========================== */
+
+@media(max-width:600px){
+
+    body{
+
+        padding:20px 15px;
+
+    }
+
+    #timerDisplay{
+
+        font-size:4rem;
+
+    }
+
+    .actions{
+
+        flex-direction:column;
+
+    }
+
+    #taskForm{
+
+        flex-direction:column;
+
+    }
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ===========================
+   DARK MODE
+=========================== */
+
+body.dark{
+
+    --background:#111827;
+
+    --surface:#1f2937;
+
+    --surface-light:#374151;
+
+    --text:#f9fafb;
+
+    --text-light:#cbd5e1;
+
+    --border:#4b5563;
+
+    --shadow:0 12px 30px rgba(0,0,0,.45);
+
+}

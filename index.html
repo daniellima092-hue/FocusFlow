@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>FocusFlow</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="header">
+
+            <div>
+
+                <p class="subtitle">
+                    Gerenciador de Estudos
+                </p>
+
+                <h1>FocusFlow</h1>
+
+            </div>
+
+            <div class="header-actions">
+
+        <button
+            id="themeButton"
+            class="icon-button"
+            aria-label="Alternar tema">
+
+            🌙
+
+        </button>
+
+        <button
+            id="settingsButton"
+            class="icon-button"
+            aria-label="Abrir configurações">
+
+            ⚙
+
+        </button>
+
+        </div>
+
+        </header>
+
+        <!-- ========================= -->
+        <!-- POMODORO                  -->
+        <!-- ========================= -->
+
+        <section class="card timer-card">
+
+            <p
+                id="modeLabel"
+                class="mode">
+
+                Sessão de foco
+
+            </p>
+
+            <h2
+                id="timerDisplay">
+
+                25:00
+
+            </h2>
+
+            <div class="actions">
+
+                <button
+                    id="startButton"
+                    class="primary">
+
+                    Iniciar
+
+                </button>
+
+                <button
+                    id="resetButton">
+
+                    Reiniciar
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- ESTATÍSTICAS              -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <h3>Estatísticas</h3>
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <span>Sessões</span>
+
+                    <strong id="sessionsCounter">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="stat">
+
+                    <span>Tarefas concluídas</span>
+
+                    <strong id="tasksCounter">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- TAREFAS                   -->
+        <!-- ========================= -->
+
+        <section class="card">
+
+            <h3>Tarefas</h3>
+
+            <form id="taskForm">
+
+                <input
+
+                    id="taskInput"
+
+                    type="text"
+
+                    placeholder="Digite uma tarefa..."
+
+                    maxlength="80"
+
+                    required>
+
+                <button
+                    class="primary">
+
+                    Adicionar
+
+                </button>
+
+            </form>
+
+            <ul id="taskList"></ul>
+
+        </section>
+
+    </main>
+
+    <!-- ========================= -->
+    <!-- CONFIGURAÇÕES             -->
+    <!-- ========================= -->
+
+    <dialog id="settingsDialog">
+
+        <form id="settingsForm">
+
+            <h3>Configurações</h3>
+
+            <label>
+
+                Tempo de foco
+
+                <input
+
+                    id="focusMinutes"
+
+                    type="number"
+
+                    min="1"
+
+                    max="90"
+
+                    required>
+
+            </label>
+
+            <label>
+
+                Tempo de descanso
+
+                <input
+
+                    id="breakMinutes"
+
+                    type="number"
+
+                    min="1"
+
+                    max="30"
+
+                    required>
+
+            </label>
+
+            <div class="dialog-actions">
+
+                <button
+                    type="submit"
+                    class="primary">
+
+                    Salvar
+
+                </button>
+
+                <button
+
+                    id="closeDialogButton"
+
+                    type="button">
+
+                    Cancelar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
